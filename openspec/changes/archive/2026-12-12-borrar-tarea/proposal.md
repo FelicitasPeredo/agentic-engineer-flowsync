@@ -2,7 +2,7 @@
 
 ## Why
 
-La lista compartida acumula tareas que ya no tienen sentido y hoy no hay forma de quitarlas: marcarlas como «Hecho» las aparta, pero las conserva y afirma algo que no es cierto. La historia refinada [E2-10](../../../docs/backlog/E2-gestion-tareas/us-borrar-tarea-refinada.md) (RF-12 del PRD) pide poder borrarlas. Este change entrega la parte de la API.
+La lista compartida acumula tareas que ya no tienen sentido y hoy no hay forma de quitarlas: marcarlas como «Hecho» las aparta, pero las conserva y afirma algo que no es cierto. La historia refinada [E2-10](../../../../docs/backlog/E2-gestion-tareas/us-borrar-tarea-refinada.md) (RF-12 del PRD) pide poder borrarlas. Este change entrega la parte de la API.
 
 ## What Changes
 

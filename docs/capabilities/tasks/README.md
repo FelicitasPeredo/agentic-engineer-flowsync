@@ -5,7 +5,7 @@ apuntar algo cuesta escribir un título y donde el responsable y el estado de ca
 abrir nada.
 
 > **Dónde está la verdad.** Las reglas de esta capability viven en
-> **[`openspec/specs/tasks/spec.md`](../../../openspec/specs/tasks/spec.md)** — 32 requisitos, 124
+> **[`openspec/specs/tasks/spec.md`](../../../openspec/specs/tasks/spec.md)** — 37 requisitos, 135
 > scenarios— y este README **no las repite**: enlaza a cada una y dice dónde está implementada. Lo que
 > sí describe de primera mano es lo que se lee del código: qué rutas existen, qué acepta cada una y
 > cómo se arranca y se prueba todo en local. Si algo de aquí y la spec no concuerdan, manda la spec
@@ -134,10 +134,10 @@ node ace test --tests="el responsable llega con su nombre y sus iniciales"
 Los tests de esta capability están en
 [`backend/tests/functional/tasks/`](../../../backend/tests/functional/tasks/). Hoy hay dos:
 
-- `assignee.spec.ts` cubre 3 de los 124 scenarios de la spec: los del requisito *Lo que cada tarea
+- `assignee.spec.ts` cubre 3 de los 135 scenarios de la spec: los del requisito *Lo que cada tarea
   muestra de su responsable*.
-- `delete.spec.ts` cubre el borrado: los requisitos que añade el change
-  [`borrar-tarea`](../../../openspec/changes/borrar-tarea/specs/tasks/spec.md) (salvo el scenario *No
+- `delete.spec.ts` cubre el borrado: los requisitos de borrado de la
+  [spec](../../../openspec/specs/tasks/spec.md#requirement-borrado-de-una-tarea) (salvo el scenario *No
   hay operación para recuperarla*, que se comprueba mirando las rutas) y el `401` al borrar sin sesión.
 
 El resto de la spec está sin cubrir, así que el verde de la suite **no** es señal de que la capability
