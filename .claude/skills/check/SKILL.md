@@ -8,3 +8,4 @@ Comprueba el proyecto en este orden y no cambies ningún archivo:
 2. En `frontend/`: `npm run lint` y `npm run build`.
 3. Cierra con una tabla de tres columnas: comando, resultado (pasa o falla) y, si falla, el
 primer error.
+4. si la tarea ha cambiado código, lanza el subagente revisor sobre los archivos cambiados.
