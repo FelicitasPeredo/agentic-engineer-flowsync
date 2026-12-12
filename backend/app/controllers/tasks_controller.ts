@@ -173,4 +173,36 @@ export default class TasksController {
     response.status(201)
     return serialize(TaskTransformer.transform(task))
   }
+
+  /**
+   * Borrar destruye la fila: no hay papelera ni histórico. No se mira quién es
+   * el responsable, y no queda nada que devolver. Una tarea que ya no existe
+   * sale por `findOrFail` como cualquier otro `404`.
+   */
+  @ApiOperation({
+    summary: 'Borrar una tarea',
+    description:
+      'Irreversible: la tarea se destruye, sin papelera ni forma de recuperarla. Vale para cualquier cuenta con sesión, sea o no la responsable. No es lo mismo que marcarla como `done`, que la conserva.',
+  })
+  @ApiResponse({
+    status: 204,
+    description: 'La tarea ya no existe para nadie. Sin cuerpo.',
+  })
+  @ApiResponse({
+    status: 401,
+    description: 'Falta el token o no es válido. No se borra nada.',
+    type: () => ErrorResponse,
+  })
+  @ApiResponse({
+    status: 404,
+    description:
+      'No existe ninguna tarea con ese identificador, porque nunca existió o porque ya se borró.',
+    type: () => ErrorResponse,
+  })
+  async destroy({ params, response }: HttpContext) {
+    const task = await Task.findOrFail(params.id)
+    await task.delete()
+
+    return response.noContent()
+  }
 }

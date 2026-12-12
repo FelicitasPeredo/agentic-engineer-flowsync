@@ -53,6 +53,9 @@ router
         router.get(':id', [controllers.Tasks, 'show'])
         router.patch(':id/status', [controllers.TaskStatuses, 'update'])
         router.put(':id/due-date', [controllers.TaskDueDates, 'update'])
+        // Solo dígitos: SQLite daría por buenos `1.0` o `1e0` como la tarea 1, y
+        // aquí equivocarse de tarea no tiene vuelta.
+        router.delete(':id', [controllers.Tasks, 'destroy']).where('id', router.matchers.number())
       })
       .prefix('tasks')
       .as('tasks')
