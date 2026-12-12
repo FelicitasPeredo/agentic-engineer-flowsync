@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run typecheck *)",
+      "Bash(npm run build)",
+      "Bash(npm run build *)",
+      "Bash(npm run format)",
+      "Bash(npm test)",
+      "Bash(npm test *)",
+      "Bash(node ace list:routes)",
+      "Bash(node ace list:*)",
+      "Bash(node ace migration:status)",
+      "Bash(node ace test *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git branch --show-current)",
+      "Bash(git remote -v)",
+      "Bash(ls *)",
+      "Bash(pwd)"
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(git merge *)",
+      "Bash(git rebase *)",
+      "Bash(git checkout *)",
+      "Bash(git switch *)",
+      "Bash(git stash *)",
+      "Bash(npm install *)",
+      "Bash(npm uninstall *)",
+      "Bash(npm update *)",
+      "Bash(node ace migration:run)",
+      "Bash(curl *)",
+      "Bash(wget *)"
+    ],
+    "deny": [
+      "Read(./**/.env)",
+      "Read(./**/.env.local)",
+      "Read(./**/.env.*.local)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Read(./backend/tmp/**)",
+      "Edit(./backend/database/schema.ts)",
+      "Edit(./backend/.adonisjs/**)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git reset --hard *)",
+      "Bash(git clean *)",
+      "Bash(rm -rf *)",
+      "Bash(node ace migration:fresh)",
+      "Bash(node ace migration:reset)",
+      "Bash(node ace migration:rollback)",
+      "Bash(node ace db:wipe)"
+    ]
+  }
+}
