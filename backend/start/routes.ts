@@ -53,6 +53,7 @@ router
         router.get(':id', [controllers.Tasks, 'show'])
         router.patch(':id/status', [controllers.TaskStatuses, 'update'])
         router.put(':id/due-date', [controllers.TaskDueDates, 'update'])
+        router.delete(':id', [controllers.Tasks, 'destroy'])
       })
       .prefix('tasks')
       .as('tasks')
