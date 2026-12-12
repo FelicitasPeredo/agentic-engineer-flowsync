@@ -58,5 +58,19 @@
       "Bash(node ace migration:rollback)",
       "Bash(node ace db:wipe)"
     ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "Comprobando tipos...",
+            "timeout": 120,
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/typecheck.sh\""
+          }
+        ]
+      }
+    ]
   }
 }
