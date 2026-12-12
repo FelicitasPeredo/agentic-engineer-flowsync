@@ -2,7 +2,7 @@
 
 ## Estado
 
-**Propuesto** — 2026-12-12.
+**Aceptado** — 2026-12-12.
 
 ## Contexto y problema
 

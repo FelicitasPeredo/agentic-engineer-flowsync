@@ -126,6 +126,16 @@ Organización de `src/`:
 
 La URL de la API sale de `VITE_API_URL` (ver `frontend/.env.example`); por defecto `http://localhost:3333`.
 
+## Specs y decisiones
+- El comportamiento vigente está en `openspec/specs/<capability>/spec.md`. Los cambios de
+comportamiento pasan por un change en `openspec/changes/`.
+- Antes de cambiar el comportamiento o el modelo de datos, lee los ADR de `docs/adr/` que
+afecten a esa parte. Si una petición contradice un ADR aceptado, dilo y pregunta antes de
+tocar código. Un ADR aceptado no se edita: se reemplaza.
+- El ADR 0002 es un escenario proyectado y sus condiciones no se cumplen: `openspec/` no está
+congelado.
+
+
 ## Reglas de proceso
 - La rama es por unidad de trabajo, no por petición. Antes de tocar código, mira en qué rama estás: si ya es una rama de trabajo —cualquiera que no sea `main` ni una `sN/*`—, sigue en ella en vez de crear otra. Solo desde `main` o desde una `sN/*` se crea una nueva (`git checkout -b feat/<slug>`). Nunca commitear directo en `main` ni en una `sN/*`.
 - El commit sí es por petición: al cerrar cada una, usar la skill `/commit`.
