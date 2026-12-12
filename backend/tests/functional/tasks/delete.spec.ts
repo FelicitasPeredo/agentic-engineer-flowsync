@@ -208,4 +208,19 @@ test.group('Tasks | borrado', (group) => {
     borrado.assertStatus(401)
     assert.isNotNull(await Task.find(id))
   })
+
+  test('un identificador que solo se parece al de la tarea no la borra', async ({
+    client,
+    assert,
+  }) => {
+    const { auth } = await cuenta(client, 'ada@example.com')
+    const id = await crear(client, auth)
+
+    for (const parecido of [`${id}.0`, `${id}e0`, `%20${id}`]) {
+      const borrado = await client.delete(`/api/v1/tasks/${parecido}`).header('Authorization', auth)
+
+      borrado.assertStatus(404)
+      assert.isNotNull(await Task.find(id), `borrada con: ${parecido}`)
+    }
+  })
 })
